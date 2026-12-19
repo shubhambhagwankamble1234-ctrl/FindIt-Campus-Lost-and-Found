@@ -1,0 +1,6 @@
+{
+  "name": "FindIt — Campus Lost & Found Board",
+  "description": "A modern, frontend-only campus lost and found board that helps students browse found belongings, report discovered items, and submit claim requests with local browser storage and English, Hindi, and Marathi support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

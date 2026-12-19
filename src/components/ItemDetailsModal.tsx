@@ -56,7 +56,7 @@ export function ItemDetailsModal({
         <div className="flex items-center justify-between border-b border-[#E4E7EC] px-5 py-3.5 sm:px-6 dark:border-[#2B313B]">
           <h2
             id="item-details-title"
-            className="font-display text-sm font-semibold text-[#14181F] dark:text-[#F1F3F6]"
+            className="font-display text-sm font-medium tracking-[-0.01em] text-[#14181F] dark:text-[#F1F3F6]"
           >
             {t.detailsModal.title}
           </h2>
@@ -78,7 +78,7 @@ export function ItemDetailsModal({
             </div>
 
             <div className="p-5 sm:p-6 md:col-span-7">
-              <h3 className="font-display text-xl font-semibold leading-snug text-[#14181F] dark:text-[#F1F3F6]">
+              <h3 className="font-display text-xl font-medium leading-snug tracking-[-0.018em] text-[#14181F] dark:text-[#F1F3F6]">
                 {item.name}
               </h3>
 

@@ -1,20 +1,25 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AboutAndDemo } from './components/AboutAndDemo';
+import { CampusExplorer } from './components/CampusExplorer';
 import { ClaimItemModal } from './components/ClaimItemModal';
+import { ClaimTimeline } from './components/ClaimTimeline';
 import { FeedbackSection } from './components/FeedbackSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { HowItWorks } from './components/HowItWorks';
 import { ItemDetailsModal } from './components/ItemDetailsModal';
 import { ItemsBoard } from './components/ItemsBoard';
+import { MiniDetective } from './components/MiniDetective';
 import { Navbar } from './components/Navbar';
 import { ReportItemModal } from './components/ReportItemModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ToastContainer } from './components/Toast';
+import { FEATURE_COPY } from './i18n/featuresCopy';
 import { TRANSLATIONS } from './i18n/translations';
 import type {
   CategoryFilter,
   ClaimRequest,
+  ClaimStage,
   FeedbackEntry,
   FoundItem,
   Language,
@@ -57,6 +62,7 @@ export default function App() {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const t = TRANSLATIONS[language];
+  const f = FEATURE_COPY[language];
 
   // Sync dark class & document lang
   useEffect(() => {
@@ -192,6 +198,17 @@ export default function App() {
     showToast('success', t.claimModal.successToast);
   };
 
+  const handleUpdateClaimStage = (claimId: string, nextStage: ClaimStage) => {
+    const updatedClaims = claims.map((claim) =>
+      claim.id === claimId ? { ...claim, stage: nextStage } : claim
+    );
+    setClaims(updatedClaims);
+    const ok = saveClaims(updatedClaims);
+    if (!ok) {
+      showToast('error', t.common.errorStorage);
+    }
+  };
+
   const handleFeedbackSubmit = (payload: {
     studentName: string;
     rating: number;
@@ -250,6 +267,7 @@ export default function App() {
       <main id="main-content">
         <Hero
           t={t}
+          f={f}
           searchQuery={searchQuery}
           totalItems={stats.total}
           availableItems={stats.available}
@@ -279,6 +297,31 @@ export default function App() {
           onOpenReport={() => setReportOpen(true)}
         />
 
+        <CampusExplorer
+          items={items}
+          t={t}
+          f={f.explorer}
+          language={language}
+          onViewDetails={(item) => setDetailsItem(item)}
+          onClaim={(item) => setClaimItem(item)}
+        />
+
+        <MiniDetective
+          items={items}
+          t={t}
+          f={f.detective}
+          zoneNames={f.explorer.zoneNames}
+          language={language}
+          onViewDetails={(item) => setDetailsItem(item)}
+          onClaim={(item) => setClaimItem(item)}
+        />
+
+        <ClaimTimeline
+          claims={claims}
+          f={f.timeline}
+          onUpdateStage={handleUpdateClaimStage}
+        />
+
         <HowItWorks t={t} />
 
         <AboutAndDemo
@@ -298,6 +341,7 @@ export default function App() {
 
       <Footer
         t={t}
+        f={f}
         language={language}
         onChangeLanguage={setLanguage}
         onOpenReport={() => setReportOpen(true)}
@@ -322,6 +366,7 @@ export default function App() {
       <ClaimItemModal
         item={claimItem}
         t={t}
+        trackClaimLabel={f.navTracker}
         onClose={() => setClaimItem(null)}
         onSubmit={handleClaimSubmit}
       />

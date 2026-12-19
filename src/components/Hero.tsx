@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Compass, Plus, Search, X } from 'lucide-react';
 import { HERO_IMAGE_URL } from '../data/sampleData';
+import type { FeatureCopy } from '../i18n/featuresCopy';
 import type { Translations } from '../i18n/translations';
+import { ExpressiveText } from './ExpressiveHeading';
 import { AnimatedNumber, Reveal } from './ScrollReveal';
 import { SearchMascots } from './SearchMascots';
 
 interface HeroProps {
   t: Translations;
+  f: FeatureCopy;
   searchQuery: string;
   totalItems: number;
   availableItems: number;
@@ -18,6 +21,7 @@ interface HeroProps {
 
 export function Hero({
   t,
+  f,
   searchQuery,
   totalItems,
   availableItems,
@@ -71,10 +75,23 @@ export function Hero({
           {/* Left: Heading, Practical Search + Mascots, Report Item */}
           <div className="lg:col-span-7">
             <Reveal variant="up" delay={0}>
-              <h1 className="font-display text-3xl font-semibold tracking-tight text-[#14181F] sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15] dark:text-[#F1F3F6]">
-                {t.hero.heading}
+              <h1 className="type-hero text-[#14181F] dark:text-[#F1F3F6]">
+                <ExpressiveText
+                  text={t.hero.heading}
+                  accentWord={
+                    t.hero.heading.includes('Lost')
+                      ? 'Lost'
+                      : t.hero.heading.includes('खो गया')
+                      ? 'खो गया'
+                      : t.hero.heading.includes('हरवले')
+                      ? 'हरवले'
+                      : undefined
+                  }
+                  withUnderline
+                  animate
+                />
               </h1>
-              <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#5B6472] sm:text-base dark:text-[#9BA3B0]">
+              <p className="mt-3.5 max-w-lg text-[15px] leading-[1.6] text-[#5B6472] sm:text-base dark:text-[#9BA3B0]">
                 {t.hero.subtitle}
               </p>
             </Reveal>
@@ -131,8 +148,8 @@ export function Hero({
               </form>
             </div>
 
-            {/* Clear secondary row: Report Item + quiet local note */}
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            {/* Clear secondary row: Report Item + quiet jump links */}
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5">
               <button
                 type="button"
                 onClick={onOpenReport}
@@ -143,13 +160,36 @@ export function Hero({
               </button>
               <a
                 href="#browse"
-                className="text-[13px] font-medium text-[#5B6472] transition-colors hover:text-[#1D4ED8] dark:text-[#9BA3B0] dark:hover:text-[#60A5FA]"
+                className="nav-link-underline py-1 font-display text-[13px] font-medium text-[#5B6472] transition-colors hover:text-[#1D4ED8] dark:text-[#9BA3B0] dark:hover:text-[#60A5FA]"
               >
                 {t.hero.browseCta} →
               </a>
             </div>
 
-            <p className="mt-5 text-xs text-[#6E7785] dark:text-[#7E8796]">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-[#5B6472] dark:text-[#9BA3B0]">
+              <a
+                href="#campus-map"
+                className="nav-link-underline py-0.5 font-display font-medium transition-colors hover:text-[#14181F] dark:hover:text-[#F1F3F6]"
+              >
+                {f.navExplorer}
+              </a>
+              <span aria-hidden="true" className="text-[#CBD2DD] dark:text-[#3E4654]">·</span>
+              <a
+                href="#detective"
+                className="nav-link-underline py-0.5 font-display font-medium transition-colors hover:text-[#14181F] dark:hover:text-[#F1F3F6]"
+              >
+                {f.navDetective}
+              </a>
+              <span aria-hidden="true" className="text-[#CBD2DD] dark:text-[#3E4654]">·</span>
+              <a
+                href="#claim-tracker"
+                className="nav-link-underline py-0.5 font-display font-medium transition-colors hover:text-[#14181F] dark:hover:text-[#F1F3F6]"
+              >
+                {f.navTracker}
+              </a>
+            </div>
+
+            <p className="mt-4 text-xs text-[#6E7785] dark:text-[#7E8796]">
               {t.hero.demoNote}
             </p>
           </div>
@@ -184,19 +224,19 @@ export function Hero({
         {/* Quiet inline stats row */}
         <div className="mt-8 grid grid-cols-3 divide-x divide-[#E4E7EC] border-t border-[#E4E7EC] pt-5 sm:mt-10 sm:pt-6 dark:divide-[#2B313B] dark:border-[#2B313B]">
           <div className="pr-4">
-            <p className="text-xs text-[#5B6472] dark:text-[#9BA3B0]">
+            <p className="type-label text-xs text-[#5B6472] dark:text-[#9BA3B0]">
               {t.hero.statsTotal}
             </p>
-            <p className="mt-0.5 font-display text-xl font-semibold text-[#14181F] sm:text-2xl dark:text-[#F1F3F6]">
+            <p className="mt-0.5 font-display text-xl font-medium tracking-tight text-[#14181F] tabular-nums sm:text-2xl dark:text-[#F1F3F6]">
               <AnimatedNumber value={totalItems} />
             </p>
           </div>
           <div className="px-4">
-            <p className="text-xs text-[#5B6472] dark:text-[#9BA3B0]">
+            <p className="type-label text-xs text-[#5B6472] dark:text-[#9BA3B0]">
               {t.hero.statsAvailable}
             </p>
             <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
-              <p className="font-display text-xl font-semibold text-[#1D4ED8] sm:text-2xl dark:text-[#60A5FA]">
+              <p className="font-display text-xl font-medium tracking-tight text-[#1D4ED8] tabular-nums sm:text-2xl dark:text-[#60A5FA]">
                 <AnimatedNumber value={availableItems} />
               </p>
               {requestedItems > 0 && (
@@ -207,10 +247,10 @@ export function Hero({
             </div>
           </div>
           <div className="pl-4">
-            <p className="text-xs text-[#5B6472] dark:text-[#9BA3B0]">
+            <p className="type-label text-xs text-[#5B6472] dark:text-[#9BA3B0]">
               {t.hero.statsClaimed}
             </p>
-            <p className="mt-0.5 font-display text-xl font-semibold text-[#14181F] sm:text-2xl dark:text-[#F1F3F6]">
+            <p className="mt-0.5 font-display text-xl font-medium tracking-tight text-[#14181F] tabular-nums sm:text-2xl dark:text-[#F1F3F6]">
               <AnimatedNumber value={claimedItems} />
             </p>
           </div>

@@ -73,7 +73,7 @@ export function ItemCard({
         </div>
 
         {/* Title */}
-        <h3 className="mt-2 font-display text-[13px] font-semibold leading-snug text-[#14181F] line-clamp-2 sm:text-[14.5px] dark:text-[#F1F3F6]">
+        <h3 className="mt-2 font-sans text-[13.5px] font-medium leading-snug tracking-[-0.005em] text-[#14181F] line-clamp-2 sm:text-[15px] dark:text-[#F1F3F6]">
           <button
             type="button"
             onClick={() => onViewDetails(item)}

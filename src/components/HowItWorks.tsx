@@ -1,4 +1,5 @@
 import type { Translations } from '../i18n/translations';
+import { ExpressiveText } from './ExpressiveHeading';
 import { Reveal } from './ScrollReveal';
 
 interface HowItWorksProps {
@@ -32,8 +33,19 @@ export function HowItWorks({ t }: HowItWorksProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="up">
           <div className="max-w-xl">
-            <h2 className="font-display text-xl font-semibold tracking-tight text-[#14181F] sm:text-2xl dark:text-[#F1F3F6]">
-              {t.howItWorks.title}
+            <h2 className="type-section text-[#14181F] dark:text-[#F1F3F6]">
+              <ExpressiveText
+                text={t.howItWorks.title}
+                accentWord={
+                  t.howItWorks.title.includes('FindIt')
+                    ? 'FindIt'
+                    : t.howItWorks.title.includes('काम')
+                    ? 'काम'
+                    : t.howItWorks.title.includes('चालते')
+                    ? 'चालते'
+                    : undefined
+                }
+              />
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-[#5B6472] dark:text-[#9BA3B0]">
               {t.howItWorks.subtitle}
@@ -48,7 +60,7 @@ export function HowItWorks({ t }: HowItWorksProps) {
                 <span className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums dark:text-[#60A5FA]">
                   {t.howItWorks.stepLabel(step.num)}
                 </span>
-                <h3 className="mt-2.5 font-display text-base font-semibold text-[#14181F] dark:text-[#F1F3F6]">
+                <h3 className="mt-2.5 font-display text-base font-medium tracking-[-0.01em] text-[#14181F] dark:text-[#F1F3F6]">
                   {step.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#5B6472] dark:text-[#9BA3B0]">

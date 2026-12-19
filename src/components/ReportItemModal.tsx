@@ -150,7 +150,7 @@ export function ReportItemModal({
           <div>
             <h2
               id="report-modal-title"
-              className="font-display text-base font-semibold text-[#14181F] dark:text-[#F1F3F6]"
+              className="font-display text-[17px] font-medium tracking-[-0.015em] text-[#14181F] dark:text-[#F1F3F6]"
             >
               {t.reportModal.title}
             </h2>

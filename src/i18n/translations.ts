@@ -238,7 +238,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       demoNote: 'Saved locally in your browser. No account or server required.',
     },
     board: {
-      sectionTitle: 'Found Items Board',
+      sectionTitle: 'Recently Found',
       sectionSubtitle:
         'Search by item name, description, or campus location. Filter by category and sort results instantly.',
       searchPlaceholder: 'Search by item name, description, or location…',
@@ -275,7 +275,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       },
     },
     howItWorks: {
-      title: 'How It Works',
+      title: 'How FindIt Works',
       subtitle: 'Three straightforward steps to reunite students with misplaced campus belongings.',
       stepLabel: (num) => `Step ${num}`,
       step1Title: 'Browse Items',

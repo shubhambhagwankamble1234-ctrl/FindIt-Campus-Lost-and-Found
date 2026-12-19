@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { MessageSquare, Star } from 'lucide-react';
 import type { FeedbackEntry } from '../types';
 import type { Translations } from '../i18n/translations';
+import { ExpressiveText } from './ExpressiveHeading';
 import { Reveal } from './ScrollReveal';
 
 interface FeedbackSectionProps {
@@ -71,8 +72,19 @@ export function FeedbackSection({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="up">
           <div className="max-w-xl">
-            <h2 className="font-display text-xl font-semibold tracking-tight text-[#14181F] sm:text-2xl dark:text-[#F1F3F6]">
-              {t.feedback.title}
+            <h2 className="type-section text-[#14181F] dark:text-[#F1F3F6]">
+              <ExpressiveText
+                text={t.feedback.title}
+                accentWord={
+                  t.feedback.title.includes('Feedback')
+                    ? 'Feedback'
+                    : t.feedback.title.includes('सुझाव')
+                    ? 'सुझाव'
+                    : t.feedback.title.includes('अभिप्राय')
+                    ? 'अभिप्राय'
+                    : undefined
+                }
+              />
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-[#5B6472] dark:text-[#9BA3B0]">
               {t.feedback.subtitle}
@@ -150,7 +162,7 @@ export function FeedbackSection({
               noValidate
               className="rounded-lg border border-[#E4E7EC] bg-[#F7F8FA] p-5 sm:p-6 dark:border-[#2B313B] dark:bg-[#14171C]"
             >
-              <h3 className="font-display text-base font-semibold text-[#14181F] dark:text-[#F1F3F6]">
+              <h3 className="font-display text-base font-medium tracking-[-0.01em] text-[#14181F] dark:text-[#F1F3F6]">
                 {t.feedback.formTitle}
               </h3>
               <p className="mt-1 text-xs text-[#5B6472] dark:text-[#9BA3B0]">

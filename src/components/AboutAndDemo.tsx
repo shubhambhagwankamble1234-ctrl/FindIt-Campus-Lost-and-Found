@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { HardDrive, RotateCcw, ShieldCheck } from 'lucide-react';
 import type { Translations } from '../i18n/translations';
+import { ExpressiveText } from './ExpressiveHeading';
 import { AnimatedNumber, Reveal } from './ScrollReveal';
 
 interface AboutAndDemoProps {
@@ -34,8 +35,11 @@ export function AboutAndDemo({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: About */}
           <Reveal variant="up" className="lg:col-span-7">
-            <h2 className="font-display text-xl font-semibold tracking-tight text-[#14181F] sm:text-2xl dark:text-[#F1F3F6]">
-              {t.about.title}
+            <h2 className="type-section text-[#14181F] dark:text-[#F1F3F6]">
+              <ExpressiveText
+                text={t.about.title}
+                accentWord={t.about.title.includes('FindIt') ? 'FindIt' : undefined}
+              />
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5B6472] sm:text-[15px] dark:text-[#9BA3B0]">
               {t.about.description}
@@ -71,7 +75,7 @@ export function AboutAndDemo({
           {/* Right: Demo Data Controls */}
           <Reveal variant="fade" delay={60} className="lg:col-span-5">
             <div className="rounded-lg border border-[#E4E7EC] bg-white p-5 sm:p-6 dark:border-[#2B313B] dark:bg-[#1C2026]">
-              <h3 className="font-display text-base font-semibold text-[#14181F] dark:text-[#F1F3F6]">
+              <h3 className="font-display text-base font-medium tracking-[-0.01em] text-[#14181F] dark:text-[#F1F3F6]">
                 {t.about.demoControlsTitle}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#5B6472] dark:text-[#9BA3B0]">
@@ -80,26 +84,26 @@ export function AboutAndDemo({
 
               <dl className="mt-5 grid grid-cols-3 gap-4 border-y border-[#E4E7EC] py-3.5 dark:border-[#2B313B]">
                 <div>
-                  <dt className="text-[11px] text-[#5B6472] dark:text-[#9BA3B0]">
+                  <dt className="type-label text-[11px] text-[#5B6472] dark:text-[#9BA3B0]">
                     {t.about.statsReported}
                   </dt>
-                  <dd className="mt-0.5 font-display text-xl font-semibold text-[#14181F] dark:text-[#F1F3F6]">
+                  <dd className="mt-0.5 font-display text-xl font-medium tabular-nums text-[#14181F] dark:text-[#F1F3F6]">
                     <AnimatedNumber value={userReportedCount} />
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-[#5B6472] dark:text-[#9BA3B0]">
+                  <dt className="type-label text-[11px] text-[#5B6472] dark:text-[#9BA3B0]">
                     {t.about.statsClaims}
                   </dt>
-                  <dd className="mt-0.5 font-display text-xl font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
+                  <dd className="mt-0.5 font-display text-xl font-medium tabular-nums text-[#1D4ED8] dark:text-[#60A5FA]">
                     <AnimatedNumber value={claimsCount} />
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-[#5B6472] dark:text-[#9BA3B0]">
+                  <dt className="type-label text-[11px] text-[#5B6472] dark:text-[#9BA3B0]">
                     {t.about.statsFeedback}
                   </dt>
-                  <dd className="mt-0.5 font-display text-xl font-semibold text-[#14181F] dark:text-[#F1F3F6]">
+                  <dd className="mt-0.5 font-display text-xl font-medium tabular-nums text-[#14181F] dark:text-[#F1F3F6]">
                     <AnimatedNumber value={feedbackCount} />
                   </dd>
                 </div>

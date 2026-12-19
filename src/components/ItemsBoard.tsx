@@ -1,6 +1,7 @@
 import { ArrowUpDown, SearchX, X } from 'lucide-react';
 import { CATEGORIES, type Translations } from '../i18n/translations';
 import type { CategoryFilter, FoundItem, Language, SortOption } from '../types';
+import { ExpressiveText } from './ExpressiveHeading';
 import { ItemCard } from './ItemCard';
 import { Reveal } from './ScrollReveal';
 
@@ -48,8 +49,19 @@ export function ItemsBoard({
         {/* Heading */}
         <Reveal variant="up">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <h2 className="font-display text-xl font-semibold tracking-tight text-[#14181F] sm:text-2xl dark:text-[#F1F3F6]">
-              {t.board.sectionTitle}
+            <h2 className="type-section text-[#14181F] dark:text-[#F1F3F6]">
+              <ExpressiveText
+                text={t.board.sectionTitle}
+                accentWord={
+                  t.board.sectionTitle.includes('Found')
+                    ? 'Found'
+                    : t.board.sectionTitle.includes('मिली हुई')
+                    ? 'मिली हुई'
+                    : t.board.sectionTitle.includes('सापडलेल्या')
+                    ? 'सापडलेल्या'
+                    : undefined
+                }
+              />
             </h2>
             <p
               aria-live="polite"

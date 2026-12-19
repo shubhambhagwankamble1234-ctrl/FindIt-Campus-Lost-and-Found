@@ -46,6 +46,8 @@ export interface FoundItem {
   };
 }
 
+export type ClaimStage = 'submitted' | 'review' | 'ready';
+
 export interface ClaimRequest {
   id: string;
   itemId: string;
@@ -55,6 +57,8 @@ export interface ClaimRequest {
   email: string;
   additionalInfo: string;
   submittedAt: number;
+  stage?: ClaimStage;
+  isDemo?: boolean;
 }
 
 export interface FeedbackEntry {

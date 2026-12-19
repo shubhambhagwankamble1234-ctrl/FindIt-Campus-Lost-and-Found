@@ -57,19 +57,21 @@ export function Navbar({
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#1D4ED8] text-white dark:bg-[#2563EB]">
             <Compass className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           </span>
-          <span className="font-display text-base font-semibold tracking-tight">FindIt</span>
+          <span className="font-display text-[17px] font-semibold tracking-[-0.02em]">
+            Find<span className="font-accent text-[1.2em] font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">It</span>
+          </span>
         </a>
 
         {/* Desktop Nav Links */}
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-5 text-[13.5px] font-medium text-[#5B6472] dark:text-[#9BA3B0]"
+          className="hidden lg:flex items-center gap-6 font-display text-[13.5px] font-medium tracking-[-0.01em] text-[#5B6472] dark:text-[#9BA3B0]"
         >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="py-1 whitespace-nowrap shrink-0 transition-colors hover:text-[#14181F] dark:hover:text-[#F1F3F6]"
+              className="nav-link-underline py-1 whitespace-nowrap shrink-0 transition-colors hover:text-[#14181F] dark:hover:text-[#F1F3F6]"
             >
               {link.label}
             </a>
@@ -167,7 +169,7 @@ export function Navbar({
                 key={link.href}
                 href={link.href}
                 onClick={handleNavClick}
-                className="flex min-h-10 items-center rounded-md px-3 text-sm font-medium text-[#14181F] transition-colors hover:bg-[#F7F8FA] dark:text-[#E5E7EB] dark:hover:bg-[#262B34]"
+                className="flex min-h-10 items-center rounded-md px-3 font-display text-sm font-medium text-[#14181F] transition-colors hover:bg-[#F7F8FA] dark:text-[#E5E7EB] dark:hover:bg-[#262B34]"
               >
                 {link.label}
               </a>

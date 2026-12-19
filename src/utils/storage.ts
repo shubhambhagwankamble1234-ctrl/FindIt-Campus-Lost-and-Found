@@ -4,6 +4,7 @@ import type { ClaimRequest, FeedbackEntry, FoundItem, Language, Theme } from '..
 export const STORAGE_KEYS = {
   ITEMS: 'findit_items_v1',
   CLAIMS: 'findit_claims_v1',
+  DEMO_STAGE: 'findit_demo_stage_v1',
   FEEDBACK: 'findit_feedback_v1',
   THEME: 'findit_theme',
   LANG: 'findit_language',
@@ -48,6 +49,24 @@ export function loadClaims(): ClaimRequest[] {
 
 export function saveClaims(claims: ClaimRequest[]): boolean {
   return safeWrite(STORAGE_KEYS.CLAIMS, claims);
+}
+
+export function loadDemoStage(): 'submitted' | 'review' | 'ready' {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.DEMO_STAGE);
+    if (raw === 'submitted' || raw === 'review' || raw === 'ready') return raw;
+  } catch {
+    // ignore storage errors
+  }
+  return 'review';
+}
+
+export function saveDemoStage(stage: 'submitted' | 'review' | 'ready'): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.DEMO_STAGE, stage);
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export function loadFeedback(): FeedbackEntry[] {
@@ -112,5 +131,6 @@ export function resetAllDemoData(): {
   safeWrite(STORAGE_KEYS.ITEMS, items);
   safeWrite(STORAGE_KEYS.CLAIMS, claims);
   safeWrite(STORAGE_KEYS.FEEDBACK, feedback);
+  saveDemoStage('review');
   return { items, claims, feedback };
 }

@@ -6,6 +6,7 @@ import type { Translations } from '../i18n/translations';
 interface ClaimItemModalProps {
   item: FoundItem | null;
   t: Translations;
+  trackClaimLabel?: string;
   onClose: () => void;
   onSubmit: (claim: ClaimRequest) => void;
 }
@@ -15,6 +16,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function ClaimItemModal({
   item,
   t,
+  trackClaimLabel,
   onClose,
   onSubmit,
 }: ClaimItemModalProps) {
@@ -102,6 +104,7 @@ export function ClaimItemModal({
       email: email.trim(),
       additionalInfo: additionalInfo.trim(),
       submittedAt: Date.now(),
+      stage: 'submitted',
     };
 
     submittingRef.current = true;
@@ -129,7 +132,7 @@ export function ClaimItemModal({
           <div>
             <h2
               id="claim-modal-title"
-              className="font-display text-base font-semibold text-[#14181F] dark:text-[#F1F3F6]"
+              className="font-display text-[17px] font-medium tracking-[-0.015em] text-[#14181F] dark:text-[#F1F3F6]"
             >
               {t.claimModal.title}
             </h2>
@@ -153,7 +156,7 @@ export function ClaimItemModal({
             <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-md bg-[#F0FDF4] text-[#166534] dark:bg-[#16291D] dark:text-[#4ADE80]">
               <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h3 className="mt-4 font-display text-lg font-semibold text-[#14181F] dark:text-[#F1F3F6]">
+            <h3 className="mt-4 font-display text-lg font-medium tracking-[-0.015em] text-[#14181F] dark:text-[#F1F3F6]">
               {t.claimModal.confirmTitle}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#5B6472] dark:text-[#9BA3B0]">
@@ -162,13 +165,22 @@ export function ClaimItemModal({
             <p className="mt-3 text-xs text-[#6E7785] dark:text-[#8B95A5]">
               {t.claimModal.demoNotice}
             </p>
-            <button
-              type="button"
-              onClick={handleClose}
-              className="mt-6 inline-flex h-9 items-center justify-center rounded-md bg-[#1D4ED8] px-5 text-xs font-medium text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8] cursor-pointer"
-            >
-              {t.claimModal.doneBtn}
-            </button>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#claim-tracker"
+                onClick={handleClose}
+                className="nav-link-underline py-1 font-display text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA]"
+              >
+                {trackClaimLabel ?? 'Claim Tracker'} →
+              </a>
+              <button
+                type="button"
+                onClick={handleClose}
+                className="inline-flex h-9 items-center justify-center rounded-md bg-[#1D4ED8] px-5 text-xs font-medium text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8] cursor-pointer"
+              >
+                {t.claimModal.doneBtn}
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
